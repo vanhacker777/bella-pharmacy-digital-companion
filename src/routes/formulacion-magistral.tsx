@@ -1,0 +1,96 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { PageHero, SiteLayout } from "@/components/site/SiteLayout";
+
+export const Route = createFileRoute("/formulacion-magistral")({
+  head: () => ({
+    meta: [
+      { title: "Formulación Magistral en Madrid | Farmacia Bellido" },
+      {
+        name: "description",
+        content:
+          "Laboratorio de fórmulas magistrales en Madrid con normas GMP y BPF europeas. Elaboración para pacientes, farmacias y profesionales sanitarios.",
+      },
+      { property: "og:title", content: "Formulación Magistral en Madrid | Farmacia Bellido" },
+      {
+        property: "og:description",
+        content: "Elaboración de fórmulas magistrales y preparados oficinales con máxima calidad.",
+      },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: FormulacionMagistral,
+});
+
+const publicos = [
+  {
+    question: "¿Eres un paciente y te han prescrito una fórmula magistral?",
+    cta: "Fórmulas para clientes",
+  },
+  {
+    question: "¿Eres una farmacia y necesitas una fórmula magistral?",
+    cta: "Formulación magistral",
+  },
+  { question: "¿Eres un profesional sanitario?", cta: "Fórmulas para profesionales" },
+];
+
+const galeria = ["/images/lab-1.jpg", "/images/lab-2.jpg", "/images/lab-3.jpg", "/images/lab-4.jpg"];
+
+function FormulacionMagistral() {
+  return (
+    <SiteLayout>
+      <PageHero title="Formulación Magistral" image="/images/serv-formulacion.jpg" />
+
+      <section className="mx-auto max-w-4xl px-6 py-14">
+        <h2 className="section-title text-center text-2xl md:text-3xl">
+          Nuestra experiencia avala nuestro trabajo
+        </h2>
+        <p className="mt-8 text-muted-foreground">
+          La Farmacia Bellido pone a tu disposición la elaboración de Fórmulas Magistrales en
+          Madrid, cumpliendo con los máximos estándares de calidad —Normas GMP y BPF europeas— con
+          certificados de cualificación emitidos por las más prestigiosas empresas especializadas en
+          auditorías de calidad de laboratorios farmacéuticos.
+        </p>
+        <p className="mt-6 text-muted-foreground">
+          Estamos especializados en la elaboración de medicamentos individualizados (Fórmulas
+          Magistrales), los cuales son prescritos por médicos, odontólogos, veterinarios y
+          podólogos, como son los Preparados Oficinales descritos en el Formulario Nacional.
+        </p>
+      </section>
+
+      <section className="bg-surface py-14">
+        <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-3">
+          {publicos.map((p) => (
+            <article
+              key={p.cta}
+              className="flex flex-col items-center rounded-xl bg-card p-8 text-center shadow-card"
+            >
+              <h3 className="font-display text-base font-bold uppercase leading-snug">
+                {p.question}
+              </h3>
+              <Link to="/contacto" className="btn-outline-brand mt-6 text-xs">
+                {p.cta}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <h2 className="section-title mb-10 text-center text-xl md:text-2xl">
+          Conoce nuestro laboratorio en nuestra galería de imágenes
+        </h2>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+          {galeria.map((src) => (
+            <img
+              key={src}
+              src={src}
+              alt="Laboratorio de fórmulas magistrales de Farmacia Bellido"
+              className="aspect-[4/3] w-full rounded-lg object-cover shadow-card"
+            />
+          ))}
+        </div>
+      </section>
+    </SiteLayout>
+  );
+}
