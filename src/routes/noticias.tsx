@@ -54,12 +54,12 @@ function Noticias() {
     <SiteLayout>
       <PageHero title="Noticias" image="/images/hero-1.jpg" />
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid gap-10 md:grid-cols-2">
+       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+         <div className="grid gap-6 sm:grid-cols-2 sm:gap-8 lg:gap-10">
           {posts.map((p) => (
             <article key={p.title} className="overflow-hidden rounded-xl bg-card shadow-card">
-              <img src={p.image} alt={p.title} className="h-56 w-full object-cover" />
-              <div className="p-6">
+               <img src={p.image} alt={p.title} className="aspect-[4/3] w-full object-cover sm:aspect-auto sm:h-56" />
+               <div className="p-5 sm:p-6">
                 <h2 className="font-display text-lg font-bold">{p.title}</h2>
                 <p className="mt-3 text-sm text-muted-foreground">{p.excerpt}</p>
               </div>

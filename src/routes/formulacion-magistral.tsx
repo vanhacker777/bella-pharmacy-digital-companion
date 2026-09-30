@@ -41,7 +41,7 @@ function FormulacionMagistral() {
     <SiteLayout>
       <PageHero title="Formulación Magistral" image="/images/serv-formulacion.jpg" />
 
-      <section className="mx-auto max-w-4xl px-6 py-14">
+       <section className="mx-auto max-w-4xl px-5 py-10 sm:px-6 sm:py-14">
         <h2 className="section-title text-center text-2xl md:text-3xl">
           Nuestra experiencia avala nuestro trabajo
         </h2>
@@ -59,16 +59,16 @@ function FormulacionMagistral() {
       </section>
 
       <section className="bg-surface py-14">
-        <div className="mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-3">
+         <div className="mx-auto grid max-w-6xl gap-6 px-5 sm:grid-cols-2 sm:px-6 lg:grid-cols-3 lg:gap-8">
           {publicos.map((p) => (
             <article
               key={p.cta}
-              className="flex flex-col items-center rounded-xl bg-card p-8 text-center shadow-card"
+               className="flex min-w-0 flex-col items-center rounded-xl bg-card p-6 text-center shadow-card sm:p-8"
             >
               <h3 className="font-display text-base font-bold uppercase leading-snug">
                 {p.question}
               </h3>
-              <Link to="/contacto" className="btn-outline-brand mt-6 text-xs">
+               <Link to="/contacto" className="btn-outline-brand mt-6 max-w-full text-center text-xs">
                 {p.cta}
               </Link>
             </article>
@@ -76,11 +76,11 @@ function FormulacionMagistral() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-16">
+       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <h2 className="section-title mb-10 text-center text-xl md:text-2xl">
           Conoce nuestro laboratorio en nuestra galería de imágenes
         </h2>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+         <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
           {galeria.map((src) => (
             <img
               key={src}
