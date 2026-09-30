@@ -7,7 +7,7 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chatea con nosotros por WhatsApp"
-      className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-brand-light px-4 py-3 text-accent-foreground shadow-card transition-transform hover:scale-105"
+      className="fixed bottom-4 right-4 z-40 flex size-12 items-center justify-center rounded-full bg-brand-light text-accent-foreground shadow-card transition-transform hover:scale-105 sm:bottom-5 sm:right-5 sm:h-auto sm:w-auto sm:gap-3 sm:px-4 sm:py-3"
     >
       <MessageCircle className="size-6" />
       <span className="hidden font-display text-xs font-semibold uppercase tracking-widest sm:inline">
