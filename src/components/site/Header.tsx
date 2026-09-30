@@ -73,7 +73,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
              className="size-11 shrink-0 text-brand lg:hidden"
           >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
+             {open ? <X className="!size-6" /> : <Menu className="!size-6" />}
            </Button>
         </div>
 
