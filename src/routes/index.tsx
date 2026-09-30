@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -116,7 +117,7 @@ function Index() {
   return (
     <SiteLayout>
       {/* Hero slider */}
-      <section className="relative h-[420px] overflow-hidden md:h-[560px]">
+      <section className="relative h-[min(390px,calc(100dvh-154px))] min-h-[310px] overflow-hidden md:h-[560px]">
         {slides.map((s, i) => (
           <div
             key={s.title}
@@ -124,8 +125,8 @@ function Index() {
             style={{ backgroundImage: `url(${s.image})`, opacity: i === active ? 1 : 0 }}
           >
             <div className="absolute inset-0 bg-brand/25" />
-            <div className="relative flex h-full flex-col items-center justify-center px-6 text-center">
-              <h1 className="max-w-4xl font-display text-3xl font-bold uppercase tracking-wide text-brand-foreground drop-shadow-lg md:text-6xl">
+            <div className="relative flex h-full flex-col items-center justify-center px-5 pb-8 text-center sm:px-6">
+              <h1 className="max-w-4xl font-display text-2xl font-bold uppercase text-brand-foreground drop-shadow-lg sm:text-3xl md:text-6xl">
                 {s.title}
               </h1>
               <p className="mt-3 max-w-2xl font-display text-sm font-semibold text-brand-foreground drop-shadow-md md:text-lg">
@@ -134,23 +135,26 @@ function Index() {
             </div>
           </div>
         ))}
-        <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-3">
+        <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2">
           {slides.map((s, i) => (
-            <button
+            <Button
               key={s.title}
               type="button"
+              variant="ghost"
+              size="icon"
               aria-label={`Ir a la diapositiva ${i + 1}`}
+              aria-pressed={i === active}
               onClick={() => setActive(i)}
-              className={`size-3 rounded-full border border-white/80 transition-colors ${
-                i === active ? "bg-white" : "bg-white/30"
-              }`}
-            />
+              className="size-11 rounded-full hover:bg-transparent"
+            >
+              <span className={`size-3 rounded-full border border-brand-foreground transition-colors ${i === active ? "bg-brand-foreground" : "bg-brand-foreground/30"}`} />
+            </Button>
           ))}
         </div>
       </section>
 
       {/* Intro */}
-      <section className="mx-auto max-w-4xl px-6 py-14 text-center">
+      <section className="mx-auto max-w-4xl px-5 py-10 text-center sm:px-6 sm:py-14">
         <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
           Autorizados para la elaboración de Fórmulas Magistrales y Preparados Oficiales, producimos
           en nuestro laboratorio fórmulas farmacéuticas innovadoras en diversas formas: sólidas,
@@ -159,9 +163,9 @@ function Index() {
       </section>
 
       {/* Servicios */}
-      <section className="mx-auto max-w-6xl px-6 pb-16">
+      <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-6 sm:pb-16">
         <h2 className="section-title mb-12 text-center text-3xl md:text-4xl">Servicios</h2>
-        <div className="grid gap-10 md:grid-cols-3">
+         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {servicios.map((s) => (
             <article key={s.title} className="text-center">
               <img
@@ -189,9 +193,9 @@ function Index() {
 
       {/* Productos por categoría */}
       <section className="bg-surface py-16">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-6xl px-5 sm:px-6">
           <h2 className="section-title mb-12 text-center text-3xl md:text-4xl">Productos</h2>
-          <div className="grid gap-8 md:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {categorias.map((c) => (
               <article key={c.name} className="overflow-hidden rounded-xl bg-card shadow-card">
                 <div
@@ -199,7 +203,7 @@ function Index() {
                   style={{ backgroundImage: `url(${c.image})` }}
                 >
                   <div className="absolute inset-0 bg-brand/35" />
-                  <h3 className="relative font-display text-2xl font-semibold uppercase tracking-wide text-brand-foreground drop-shadow">
+                   <h3 className="relative px-3 text-center font-display text-xl font-semibold uppercase text-brand-foreground drop-shadow sm:text-2xl">
                     {c.name}
                   </h3>
                 </div>
@@ -211,11 +215,11 @@ function Index() {
       </section>
 
       {/* Destacados */}
-      <section className="mx-auto max-w-6xl px-6 py-16">
+       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <h2 className="section-title mb-10 text-center text-2xl md:text-3xl">Destacados</h2>
-        <div className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6">
+         <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-6">
           {destacados.map((p) => (
-            <figure key={p.name} className="text-center">
+             <figure key={p.name} className="min-w-0 text-center">
               <img
                 src={p.image}
                 alt={p.name}
@@ -229,7 +233,7 @@ function Index() {
 
       {/* Pedido en tres pasos */}
       <section className="bg-brand py-16 text-brand-foreground">
-        <div className="mx-auto max-w-6xl px-6 text-center">
+         <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
           <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-brand-foreground md:text-4xl">
             Tu pedido en tres pasos
           </h2>
@@ -250,22 +254,22 @@ function Index() {
           <h3 className="mt-16 font-display text-lg font-semibold uppercase tracking-widest text-brand-foreground">
             Elige una opción
           </h3>
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
+           <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
             <a
               href="tel:915543712"
-              className="flex items-center gap-2 rounded-md bg-brand-light px-5 py-3 font-display text-xs font-semibold uppercase tracking-widest text-accent-foreground"
+               className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-3 py-3 text-center font-display text-xs font-semibold uppercase text-accent-foreground sm:px-5"
             >
               <Phone className="size-4" /> 91 554 37 12
             </a>
             <a
               href="https://wa.me/34640116249"
-              className="flex items-center gap-2 rounded-md bg-brand-light px-5 py-3 font-display text-xs font-semibold uppercase tracking-widest text-accent-foreground"
+               className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-3 py-3 text-center font-display text-xs font-semibold uppercase text-accent-foreground sm:px-5"
             >
               <MessageCircle className="size-4" /> WhatsApp 640 116 249
             </a>
             <a
               href="mailto:info@farmaciabellido.es"
-              className="flex items-center gap-2 rounded-md bg-brand-light px-5 py-3 font-display text-xs font-semibold uppercase tracking-widest text-accent-foreground"
+               className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-3 py-3 text-center font-display text-xs font-semibold uppercase text-accent-foreground sm:px-5"
             >
               <Mail className="size-4" /> info@farmaciabellido.es
             </a>

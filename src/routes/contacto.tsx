@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/contacto")({
   head: () => ({
@@ -31,24 +32,24 @@ function Contacto() {
     <SiteLayout>
       <PageHero title="Contacto" image="/images/serv-dermo.jpg" />
 
-      <section className="mx-auto grid max-w-6xl gap-12 px-6 py-16 md:grid-cols-2">
-        <div>
+       <section className="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-12">
+         <div className="min-w-0">
           <h2 className="section-title text-xl md:text-2xl">Localización</h2>
           <ul className="mt-6 space-y-4 text-muted-foreground">
-            <li className="flex gap-3">
+             <li className="flex min-w-0 gap-3">
               <MapPin className="mt-1 size-5 shrink-0 text-brand" />
               Avenida Reina Victoria, 25 — 28003 Madrid
             </li>
-            <li className="flex gap-3">
+             <li className="flex min-w-0 flex-wrap gap-x-3 gap-y-1">
               <Phone className="mt-1 size-5 shrink-0 text-brand" />
               <a href="tel:915543712" className="hover:text-brand">
                 91 554 37 12
               </a>{" "}
               · 640 116 249
             </li>
-            <li className="flex gap-3">
+             <li className="flex min-w-0 gap-3">
               <Mail className="mt-1 size-5 shrink-0 text-brand" />
-              <a href="mailto:info@farmaciabellido.es" className="hover:text-brand">
+               <a href="mailto:info@farmaciabellido.es" className="break-all hover:text-brand">
                 info@farmaciabellido.es
               </a>
             </li>
@@ -72,7 +73,7 @@ function Contacto() {
           />
         </div>
 
-        <div>
+         <div className="min-w-0">
           <h2 className="section-title text-xl md:text-2xl">
             Rellene el formulario y le responderemos lo antes posible
           </h2>
@@ -87,27 +88,27 @@ function Contacto() {
             <input
               required
               placeholder="Nombre"
-              className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-brand"
+               className="w-full rounded-md border border-input bg-background px-4 py-3 text-base outline-none focus:border-brand"
             />
             <input
               required
               type="email"
               placeholder="Email"
-              className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-brand"
+               className="w-full rounded-md border border-input bg-background px-4 py-3 text-base outline-none focus:border-brand"
             />
             <input
               placeholder="Teléfono"
-              className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-brand"
+               className="w-full rounded-md border border-input bg-background px-4 py-3 text-base outline-none focus:border-brand"
             />
             <textarea
               required
               rows={6}
               placeholder="Mensaje"
-              className="w-full rounded-md border border-input bg-background px-4 py-3 outline-none focus:border-brand"
+               className="w-full rounded-md border border-input bg-background px-4 py-3 text-base outline-none focus:border-brand"
             />
-            <button type="submit" className="btn-solid-brand text-xs">
+             <Button type="submit" className="min-h-12 w-full bg-brand font-display text-xs font-semibold uppercase text-brand-foreground sm:w-auto">
               Enviar
-            </button>
+             </Button>
             {sent && (
               <p className="text-sm text-brand">
                 Gracias por escribirnos, le responderemos lo antes posible.
