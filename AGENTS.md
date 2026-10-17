@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Share pharmacy services and product categories through `PharmacyContent` between the homepage and the dedicated pharmacy route to keep both views consistent.

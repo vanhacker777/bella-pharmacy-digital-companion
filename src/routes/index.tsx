@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { PharmacyHomeSection } from "@/components/site/PharmacyContent";
 import { posts } from "@/content/posts";
 
 export const Route = createFileRoute("/")({
@@ -10,7 +11,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Laboratorio propio de fórmulas magistrales en Madrid con normas GMP y BPF europeas. Para pacientes, farmacias y profesionales sanitarios. Avenida Reina Victoria, 25.",
+           "Farmacia Esther Bellido en Madrid: laboratorio propio de fórmulas magistrales para pacientes, farmacias y profesionales sanitarios, servicios farmacéuticos y dermocosmética.",
       },
       { property: "og:title", content: "Laboratorio de Fórmulas Magistrales en Madrid | Farmacia Bellido" },
       {
@@ -76,6 +77,7 @@ function Index() {
           <p className="mt-4 max-w-2xl font-display text-sm font-semibold text-brand-foreground drop-shadow-md md:text-lg">
             Medicamentos elaborados a medida con normas GMP y BPF europeas. Para pacientes, farmacias y profesionales sanitarios.
           </p>
+          <p className="mt-3 text-sm text-brand-foreground">Farmacia Esther Bellido · Avenida Reina Victoria, 25</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a
               href="https://wa.me/34640116249"
@@ -175,6 +177,8 @@ function Index() {
       </section>
 
       {/* Blog */}
+      <PharmacyHomeSection />
+
       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <h2 className="section-title mb-10 text-center text-2xl md:text-3xl">Del blog de formulación magistral</h2>
         <div className="grid gap-6 sm:grid-cols-3">
