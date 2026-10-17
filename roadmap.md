@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Réplica de farmaciabellido.es (4 páginas, responsive)
-- [ ] Reorientar la home hacia el laboratorio de formulación magistral
-- [ ] Blog con 50 artículos sobre formulación magistral (listado + página de artículo)
-- [ ] Actualizar navegación (Blog) y redirigir /noticias a /blog
-- [ ] Verificar build y vistas en móvil/escritorio
+- [x] Reorientar la home hacia el laboratorio de formulación magistral
+- [x] Blog con 50 artículos sobre formulación magistral (listado + página de artículo)
+- [x] Actualizar navegación (Blog) y redirigir /noticias a /blog
+- [x] Verificar build y vistas en móvil/escritorio
