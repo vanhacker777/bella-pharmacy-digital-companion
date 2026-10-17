@@ -1,23 +1,21 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { Button } from "@/components/ui/button";
+import { posts } from "@/content/posts";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Farmacia Esther Bellido | Muy cerca de ti" },
+      { title: "Laboratorio de Fórmulas Magistrales en Madrid | Farmacia Bellido" },
       {
         name: "description",
         content:
-          "Farmacia Bellido en Madrid: laboratorio propio de fórmulas magistrales, dermocosmética, fitoterapia y dosificación personalizada. Avenida Reina Victoria, 25.",
+          "Laboratorio propio de fórmulas magistrales en Madrid con normas GMP y BPF europeas. Para pacientes, farmacias y profesionales sanitarios. Avenida Reina Victoria, 25.",
       },
-      { property: "og:title", content: "Farmacia Esther Bellido | Muy cerca de ti" },
+      { property: "og:title", content: "Laboratorio de Fórmulas Magistrales en Madrid | Farmacia Bellido" },
       {
         property: "og:description",
-        content:
-          "Laboratorio de fórmulas magistrales, dermocosmética y medicina natural en Madrid.",
+        content: "Elaboramos fórmulas magistrales a medida: sólidas, líquidas, semisólidas, colirios y estériles.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -26,216 +24,130 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const slides = [
+const publicos = [
   {
-    image: "/images/hero-1.jpg",
-    title: "Laboratorio de fórmulas magistrales",
-    subtitle: "Ofrecemos nuestros servicios a terceros y particulares",
+    title: "Para pacientes",
+    text: "¿Te han prescrito una fórmula magistral? La elaboramos a medida con la dosis y la forma que necesitas, sin colas ni esperas.",
+    cta: "Encarga tu fórmula",
+    to: "/contacto",
   },
   {
-    image: "/images/hero-2.jpg",
-    title: "Expertos en fitoterapia y medicina natural",
-    subtitle: "Te asesoramos para cuidarte de forma natural",
-  },
-];
-
-const servicios = [
-  {
-    image: "/images/serv-dosificacion.jpg",
-    title: "Servicio personalizado de dosificación",
-    text: "Organizamos la medicación por días y tomas.",
-  },
-  {
-    image: "/images/serv-formulacion.jpg",
-    title: "Formulación magistral",
-    text: "En la Farmacia Bellido disponemos de laboratorio propio de Fórmulas Magistrales.",
+    title: "Para farmacias",
+    text: "Elaboramos tus fórmulas magistrales y preparados oficinales a terceros, con la calidad de un laboratorio certificado.",
+    cta: "Elaboración a terceros",
     to: "/formulacion-magistral",
   },
   {
-    image: "/images/serv-dermo.jpg",
-    title: "Dermocosmética",
-    text: "Servicios de dermocosmética.",
+    title: "Para profesionales sanitarios",
+    text: "Médicos, odontólogos, podólogos y veterinarios: te asesoramos para prescribir la fórmula que tu paciente necesita.",
+    cta: "Consulta con nosotros",
+    to: "/contacto",
   },
 ];
 
-const categorias = [
-  {
-    name: "Bucal",
-    image: "/images/cat-bucal.jpg",
-    text: "Descubre nuestra completa gama de productos para el cuidado bucal. Aquí encontrarás soluciones específicas para mantener una higiene bucodental óptima, desde cepillos y pastas dentales, hasta enjuagues y productos para ortodoncia. Todo lo necesario para lucir una sonrisa sana y radiante, avalado por marcas de confianza. ¡Cuidar tu salud empieza por tu boca!",
-  },
-  {
-    name: "Natural",
-    image: "/images/cat-natural.webp",
-    text: "Apuesta por lo natural con nuestra selección de productos elaborados con ingredientes de origen vegetal y fórmulas respetuosas con tu cuerpo y el medio ambiente. Desde suplementos naturales hasta cosmética eco-friendly, todo para cuidar de ti de manera sostenible.",
-  },
-  {
-    name: "Infantil",
-    image: "/images/cat-infantil.jpeg",
-    text: "Todo lo que tus pequeños necesitan para crecer sanos y felices. En esta sección encontrarás productos de cuidado, higiene y alimentación infantil, diseñados pensando en su delicada piel y sus necesidades específicas.",
-  },
-  {
-    name: "Higiene",
-    image: "/images/cat-higiene.webp",
-    text: "Mantén tu bienestar con nuestra variedad de productos de higiene personal para toda la familia. Desde geles y jabones hasta desodorantes y productos íntimos, ofrecemos soluciones de calidad que garantizan frescura y protección diaria.",
-  },
-  {
-    name: "Dermocosmética",
-    image: "/images/cat-dermo.jpg",
-    text: "Cuida y mejora la salud de tu piel con nuestra línea de productos dermoestéticos. Tratamientos avanzados para todo tipo de pieles que ayudan a corregir imperfecciones y realzar tu belleza natural con la garantía de marcas especializadas.",
-  },
-  {
-    name: "Salud y bienestar",
-    image: "/images/cat-salud.jpg",
-    text: "Potencia tu calidad de vida con nuestra selección de productos para el cuidado integral de tu salud. Desde suplementos alimenticios hasta soluciones para el descanso y alivio muscular, todo pensado para que te sientas bien por dentro y por fuera.",
-  },
-];
-
-const destacados = [
-  { name: "Heliocare 360 D Plus cápsulas", image: "/images/p-heliocare.jpg" },
-  { name: "ESI Vitamina D 30 microtabletas", image: "/images/p-vitaminad.jpg" },
-  { name: "Hyaluron Filler Volume Lift", image: "/images/p-eucerin.jpg" },
-  { name: "Avène Hydrance Rica SPF30", image: "/images/p-avene-hydrance.jpg" },
-  { name: "Avène Solar compacto dorado 10g", image: "/images/p-avene-compacto.jpg" },
-  { name: "Bioderma kit antiacné", image: "/images/p-bioderma.jpg" },
+const formas = [
+  "Cápsulas y formas sólidas",
+  "Jarabes y suspensiones",
+  "Cremas, geles y pomadas",
+  "Colirios y preparados estériles",
 ];
 
 const pasos = [
-  { n: "Paso 1", text: "Haz tu pedido online usando las opciones que te ofrecemos" },
-  { n: "Paso 2", text: "Preparamos tu pedido para que vengas a recogerlo" },
-  { n: "Paso 3", text: "Recoge tu pedido en nuestra farmacia ¡Sin colas ni esperas!" },
+  { n: "Paso 1", text: "Envíanos tu receta por WhatsApp, email o teléfono" },
+  { n: "Paso 2", text: "La elaboramos en nuestro laboratorio certificado" },
+  { n: "Paso 3", text: "Recógela en la farmacia ¡Sin colas ni esperas!" },
 ];
 
+const ultimosPosts = posts.slice(0, 3);
+
 function Index() {
-  const [active, setActive] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), 6000);
-    return () => clearInterval(id);
-  }, []);
-
   return (
     <SiteLayout>
-      {/* Hero slider */}
-      <section className="relative h-[min(390px,calc(100dvh-154px))] min-h-[310px] overflow-hidden md:h-[560px]">
-        {slides.map((s, i) => (
-          <div
-            key={s.title}
-            className="absolute inset-0 bg-cover bg-center transition-opacity duration-1000"
-            style={{ backgroundImage: `url(${s.image})`, opacity: i === active ? 1 : 0 }}
-          >
-            <div className="absolute inset-0 bg-brand/25" />
-            <div className="relative flex h-full flex-col items-center justify-center px-5 pb-8 text-center sm:px-6">
-              <h1 className="max-w-4xl font-display text-2xl font-bold uppercase text-brand-foreground drop-shadow-lg sm:text-3xl md:text-6xl">
-                {s.title}
-              </h1>
-              <p className="mt-3 max-w-2xl font-display text-sm font-semibold text-brand-foreground drop-shadow-md md:text-lg">
-                {s.subtitle}
-              </p>
-            </div>
-          </div>
-        ))}
-        <div className="absolute bottom-2 left-1/2 flex -translate-x-1/2">
-          {slides.map((s, i) => (
-            <Button
-              key={s.title}
-              type="button"
-              variant="ghost"
-              size="icon"
-              aria-label={`Ir a la diapositiva ${i + 1}`}
-              aria-pressed={i === active}
-              onClick={() => setActive(i)}
-              className="size-11 rounded-full hover:bg-transparent"
+      {/* Hero: laboratorio */}
+      <section
+        className="relative flex min-h-[380px] items-center justify-center bg-cover bg-center md:min-h-[520px]"
+        style={{ backgroundImage: "url(/images/hero-1.jpg)" }}
+      >
+        <div className="absolute inset-0 bg-brand/50" />
+        <div className="relative flex flex-col items-center px-5 py-16 text-center sm:px-6">
+          <h1 className="max-w-4xl font-display text-2xl font-bold uppercase text-brand-foreground drop-shadow-lg sm:text-4xl md:text-5xl">
+            Laboratorio de fórmulas magistrales en Madrid
+          </h1>
+          <p className="mt-4 max-w-2xl font-display text-sm font-semibold text-brand-foreground drop-shadow-md md:text-lg">
+            Medicamentos elaborados a medida con normas GMP y BPF europeas. Para pacientes, farmacias y profesionales sanitarios.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a
+              href="https://wa.me/34640116249"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-6 font-display text-xs font-semibold uppercase text-accent-foreground"
             >
-              <span className={`size-3 rounded-full border border-brand-foreground transition-colors ${i === active ? "bg-brand-foreground" : "bg-brand-foreground/30"}`} />
-            </Button>
-          ))}
+              <MessageCircle className="size-4" /> Envía tu receta por WhatsApp
+            </a>
+            <Link to="/formulacion-magistral" className="flex min-h-12 items-center justify-center rounded-md border-2 border-brand-foreground px-6 font-display text-xs font-semibold uppercase text-brand-foreground">
+              Conoce el laboratorio
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Intro */}
       <section className="mx-auto max-w-4xl px-5 py-10 text-center sm:px-6 sm:py-14">
-        <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
-          Autorizados para la elaboración de Fórmulas Magistrales y Preparados Oficiales, producimos
-          en nuestro laboratorio fórmulas farmacéuticas innovadoras en diversas formas: sólidas,
-          líquidas, semisólidas, incluyendo colirios y estériles de la más alta calidad.
+        <h2 className="section-title text-2xl md:text-3xl">Tu medicamento, hecho para ti</h2>
+        <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl">
+          Autorizados para la elaboración de Fórmulas Magistrales y Preparados Oficinales, producimos en
+          nuestro laboratorio fórmulas farmacéuticas innovadoras en diversas formas: sólidas, líquidas,
+          semisólidas, incluyendo colirios y estériles de la más alta calidad.
         </p>
       </section>
 
-      {/* Servicios */}
-      <section className="mx-auto max-w-6xl px-5 pb-12 sm:px-6 sm:pb-16">
-        <h2 className="section-title mb-12 text-center text-3xl md:text-4xl">Servicios</h2>
-         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-          {servicios.map((s) => (
-            <article key={s.title} className="text-center">
-              <img
-                src={s.image}
-                alt={s.title}
-                className="mx-auto aspect-[4/3] w-full rounded-2xl object-cover shadow-card"
-              />
-              <h3 className="mt-6 font-display text-lg font-bold uppercase">{s.title}</h3>
-              <p className="mt-3 text-muted-foreground">{s.text}</p>
-              <div className="mt-6">
-                {s.to ? (
-                  <Link to={s.to} className="btn-outline-brand text-xs">
-                    + Info
-                  </Link>
-                ) : (
-                  <Link to="/contacto" className="btn-outline-brand text-xs">
-                    + Info
-                  </Link>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* Productos por categoría */}
-      <section className="bg-surface py-16">
+      {/* Para quién */}
+      <section className="bg-surface py-14">
         <div className="mx-auto max-w-6xl px-5 sm:px-6">
-          <h2 className="section-title mb-12 text-center text-3xl md:text-4xl">Productos</h2>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {categorias.map((c) => (
-              <article key={c.name} className="overflow-hidden rounded-xl bg-card shadow-card">
-                <div
-                  className="relative flex h-44 items-center justify-center bg-cover bg-center"
-                  style={{ backgroundImage: `url(${c.image})` }}
-                >
-                  <div className="absolute inset-0 bg-brand/35" />
-                   <h3 className="relative px-3 text-center font-display text-xl font-semibold uppercase text-brand-foreground drop-shadow sm:text-2xl">
-                    {c.name}
-                  </h3>
-                </div>
-                <p className="px-6 py-6 text-sm text-muted-foreground">{c.text}</p>
+          <h2 className="section-title mb-12 text-center text-3xl md:text-4xl">¿A quién ayudamos?</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {publicos.map((p) => (
+              <article key={p.title} className="flex min-w-0 flex-col items-center rounded-xl bg-card p-6 text-center shadow-card sm:p-8">
+                <h3 className="font-display text-lg font-bold uppercase">{p.title}</h3>
+                <p className="mt-3 flex-1 text-sm text-muted-foreground">{p.text}</p>
+                <Link to={p.to} className="btn-outline-brand mt-6 max-w-full text-center text-xs">
+                  {p.cta}
+                </Link>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Destacados */}
-       <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
-        <h2 className="section-title mb-10 text-center text-2xl md:text-3xl">Destacados</h2>
-         <div className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3 lg:grid-cols-6">
-          {destacados.map((p) => (
-             <figure key={p.name} className="min-w-0 text-center">
-              <img
-                src={p.image}
-                alt={p.name}
-                className="aspect-square w-full rounded-lg border border-border object-cover"
-              />
-              <figcaption className="mt-3 text-xs text-muted-foreground">{p.name}</figcaption>
-            </figure>
-          ))}
+      {/* Qué elaboramos */}
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+        <div className="grid items-center gap-10 lg:grid-cols-2">
+          <img src="/images/serv-formulacion.jpg" alt="Laboratorio de fórmulas magistrales de Farmacia Bellido" className="w-full rounded-2xl object-cover shadow-card" />
+          <div>
+            <h2 className="section-title text-2xl md:text-3xl">Qué elaboramos</h2>
+            <p className="mt-5 text-muted-foreground">
+              Cada fórmula se prepara de forma individualizada siguiendo la prescripción, con materias
+              primas controladas y trazabilidad completa.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {formas.map((f) => (
+                <li key={f} className="flex items-center gap-3 font-display text-sm font-semibold uppercase tracking-wide">
+                  <span className="size-2 shrink-0 rounded-full bg-brand" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Link to="/formulacion-magistral" className="btn-solid-brand mt-8 inline-block text-xs">
+              Ver el laboratorio
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* Pedido en tres pasos */}
       <section className="bg-brand py-16 text-brand-foreground">
-         <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
-          <h2 className="font-display text-2xl font-bold uppercase tracking-wide text-brand-foreground md:text-4xl">
-            Tu pedido en tres pasos
+        <div className="mx-auto max-w-6xl px-5 text-center sm:px-6">
+          <h2 className="font-display text-2xl font-bold uppercase tracking-wide md:text-4xl">
+            Tu fórmula en tres pasos
           </h2>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             {pasos.map((p) => (
@@ -243,37 +155,41 @@ function Index() {
                 <div className="mx-auto flex size-14 items-center justify-center rounded-full border-2 border-brand-light font-display font-bold">
                   {p.n.split(" ")[1]}
                 </div>
-                <h3 className="mt-4 font-display text-lg font-semibold uppercase text-brand-foreground">
-                  {p.n}
-                </h3>
+                <h3 className="mt-4 font-display text-lg font-semibold uppercase">{p.n}</h3>
                 <p className="mt-2 text-sm opacity-90">{p.text}</p>
               </div>
             ))}
           </div>
-
-          <h3 className="mt-16 font-display text-lg font-semibold uppercase tracking-widest text-brand-foreground">
-            Elige una opción
-          </h3>
-           <div className="mt-6 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
-            <a
-              href="tel:915543712"
-               className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-3 py-3 text-center font-display text-xs font-semibold uppercase text-accent-foreground sm:px-5"
-            >
+          <div className="mt-12 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+            <a href="tel:915543712" className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-5 py-3 font-display text-xs font-semibold uppercase text-accent-foreground">
               <Phone className="size-4" /> 91 554 37 12
             </a>
-            <a
-              href="https://wa.me/34640116249"
-               className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-3 py-3 text-center font-display text-xs font-semibold uppercase text-accent-foreground sm:px-5"
-            >
+            <a href="https://wa.me/34640116249" className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-5 py-3 font-display text-xs font-semibold uppercase text-accent-foreground">
               <MessageCircle className="size-4" /> WhatsApp 640 116 249
             </a>
-            <a
-              href="mailto:info@farmaciabellido.es"
-               className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-3 py-3 text-center font-display text-xs font-semibold uppercase text-accent-foreground sm:px-5"
-            >
+            <a href="mailto:info@farmaciabellido.es" className="flex min-h-12 items-center justify-center gap-2 rounded-md bg-brand-light px-5 py-3 font-display text-xs font-semibold uppercase text-accent-foreground">
               <Mail className="size-4" /> info@farmaciabellido.es
             </a>
           </div>
+        </div>
+      </section>
+
+      {/* Blog */}
+      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+        <h2 className="section-title mb-10 text-center text-2xl md:text-3xl">Del blog de formulación magistral</h2>
+        <div className="grid gap-6 sm:grid-cols-3">
+          {ultimosPosts.map((p) => (
+            <Link key={p.slug} to="/blog/$slug" params={{ slug: p.slug }} className="group overflow-hidden rounded-xl bg-card shadow-card">
+              <img src={p.image} alt={p.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+              <div className="p-5">
+                <span className="font-display text-[11px] font-semibold uppercase tracking-widest text-brand">{p.category}</span>
+                <h3 className="mt-2 font-display text-base font-bold group-hover:text-brand">{p.title}</h3>
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="mt-10 text-center">
+          <Link to="/blog" className="btn-outline-brand text-xs">Ver los 50 artículos</Link>
         </div>
       </section>
     </SiteLayout>
