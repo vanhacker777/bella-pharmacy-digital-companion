@@ -43,7 +43,7 @@ export const posts1 = [
       ["Vehículo adecuado", "No es lo mismo una crema para piel seca que un gel para zonas pilosas. Elegimos la base que mejor libera el activo y que el paciente aplicará con comodidad."],
       ["Seguimiento", "Al ser elaboraciones individualizadas, el dermatólogo puede modificar la fórmula en cada revisión según la respuesta del paciente."],
     ]),
-  a("Fórmulas magistrales para el acné: opciones personalizadas", "Dermatología", "p-bioderma.jpg",
+  a("Fórmulas magistrales para el acné: opciones personalizadas", "Dermatología", "cat-dermo.jpg",
     "Geles y lociones prescritos por el dermatólogo y adaptados a cada piel.",
     [
       ["Cada acné es diferente", "Comedones, inflamación, marcas o piel sensible: el tratamiento del acné requiere ajustar activos y concentraciones, algo que la formulación permite con precisión."],
