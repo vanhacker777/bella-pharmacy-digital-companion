@@ -5,5 +5,5 @@
 - [x] Blog con 50 artículos sobre formulación magistral (listado + página de artículo)
 - [x] Actualizar navegación (Blog) y redirigir /noticias a /blog
 - [x] Verificar build y vistas en móvil/escritorio
-- [ ] Recuperar servicios y categorías de farmacia en inicio y navegación, manteniendo el protagonismo del laboratorio y el blog
-- [ ] Comprobar navegación y presentación de farmacia en móvil y escritorio
+- [x] Recuperar servicios y categorías de farmacia en inicio y navegación, manteniendo el protagonismo del laboratorio y el blog
+- [x] Comprobar navegación y presentación de farmacia en móvil y escritorio
