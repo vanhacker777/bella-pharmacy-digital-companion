@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button";
 
 const nav = [
   { label: "Inicio", to: "/" },
-  { label: "Formulacion Magistral", to: "/formulacion-magistral" },
-  { label: "Noticias", to: "/noticias" },
+  { label: "Laboratorio Magistral", to: "/formulacion-magistral" },
+  { label: "Blog", to: "/blog" },
   { label: "Contacto", to: "/contacto" },
 ] as const;
 

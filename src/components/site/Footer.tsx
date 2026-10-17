@@ -38,7 +38,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10 py-4 text-center text-[11px] uppercase tracking-widest opacity-70">
-        Powered by Vido Netdesign
+        Farmacia Esther Bellido · Laboratorio de fórmulas magistrales · Madrid
       </div>
     </footer>
   );
