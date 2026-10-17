@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as FarmaciaRouteImport } from './routes/farmacia'
 import { Route as FormulacionMagistralRouteImport } from './routes/formulacion-magistral'
+import { Route as HerramientaSeoRouteImport } from './routes/herramienta-seo'
 import { Route as NoticiasRouteImport } from './routes/noticias'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
@@ -37,6 +38,11 @@ const FormulacionMagistralRoute = FormulacionMagistralRouteImport.update({
   path: '/formulacion-magistral',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HerramientaSeoRoute = HerramientaSeoRouteImport.update({
+  id: '/herramienta-seo',
+  path: '/herramienta-seo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NoticiasRoute = NoticiasRouteImport.update({
   id: '/noticias',
   path: '/noticias',
@@ -58,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/contacto': typeof ContactoRoute
   '/farmacia': typeof FarmaciaRoute
   '/formulacion-magistral': typeof FormulacionMagistralRoute
+  '/herramienta-seo': typeof HerramientaSeoRoute
   '/noticias': typeof NoticiasRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -67,6 +74,7 @@ export interface FileRoutesByTo {
   '/contacto': typeof ContactoRoute
   '/farmacia': typeof FarmaciaRoute
   '/formulacion-magistral': typeof FormulacionMagistralRoute
+  '/herramienta-seo': typeof HerramientaSeoRoute
   '/noticias': typeof NoticiasRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -77,6 +85,7 @@ export interface FileRoutesById {
   '/contacto': typeof ContactoRoute
   '/farmacia': typeof FarmaciaRoute
   '/formulacion-magistral': typeof FormulacionMagistralRoute
+  '/herramienta-seo': typeof HerramientaSeoRoute
   '/noticias': typeof NoticiasRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/farmacia'
     | '/formulacion-magistral'
+    | '/herramienta-seo'
     | '/noticias'
     | '/blog/$slug'
     | '/blog/'
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/farmacia'
     | '/formulacion-magistral'
+    | '/herramienta-seo'
     | '/noticias'
     | '/blog/$slug'
     | '/blog'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/contacto'
     | '/farmacia'
     | '/formulacion-magistral'
+    | '/herramienta-seo'
     | '/noticias'
     | '/blog/$slug'
     | '/blog/'
@@ -116,6 +128,7 @@ export interface RootRouteChildren {
   ContactoRoute: typeof ContactoRoute
   FarmaciaRoute: typeof FarmaciaRoute
   FormulacionMagistralRoute: typeof FormulacionMagistralRoute
+  HerramientaSeoRoute: typeof HerramientaSeoRoute
   NoticiasRoute: typeof NoticiasRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -151,6 +164,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FormulacionMagistralRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/herramienta-seo': {
+      id: '/herramienta-seo'
+      path: '/herramienta-seo'
+      fullPath: '/herramienta-seo'
+      preLoaderRoute: typeof HerramientaSeoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/noticias': {
       id: '/noticias'
       path: '/noticias'
@@ -180,6 +200,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactoRoute: ContactoRoute,
   FarmaciaRoute: FarmaciaRoute,
   FormulacionMagistralRoute: FormulacionMagistralRoute,
+  HerramientaSeoRoute: HerramientaSeoRoute,
   NoticiasRoute: NoticiasRoute,
   BlogSlugRoute: BlogSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
