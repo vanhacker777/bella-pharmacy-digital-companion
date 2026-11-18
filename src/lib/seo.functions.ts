@@ -23,10 +23,10 @@ No inventes datos (precios, plazos, certificaciones) que no aparezcan en el text
 export const generateSeoImprovements = createServerFn({ method: "POST" })
   .inputValidator((d: unknown) => Input.parse(d))
   .handler(async ({ data }) => {
-    const expected = process.env.SEO_TOOL_PASSWORD;
+    const expected = process.env['SEO_TOOL_PASSWORD'];
     if (!expected) return { error: "La herramienta no está configurada todavía." };
     if (data.accessCode !== expected) return { error: "Código de acceso incorrecto." };
-    const apiKey = process.env.LOVABLE_API_KEY;
+    const apiKey = process.env['LOVABLE_API_KEY'];
     if (!apiKey) return { error: "Falta la configuración de Lovable AI." };
 
     const { createOpenAI } = await import("@ai-sdk/openai");
