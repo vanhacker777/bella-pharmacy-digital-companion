@@ -7,3 +7,6 @@
 - [x] Verificar build y vistas en móvil/escritorio
 - [x] Recuperar servicios y categorías de farmacia en inicio y navegación, manteniendo el protagonismo del laboratorio y el blog
 - [x] Comprobar navegación y presentación de farmacia en móvil y escritorio
+
+- [x] Copiar los enlaces de farmaciabellido.es (redes, redirecciones; spam de casino descartado)
+- [ ] Asistente SEO: falta configurar código de acceso

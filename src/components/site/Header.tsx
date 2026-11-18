@@ -31,10 +31,10 @@ export function Header() {
               <span className="truncate">info@farmaciabellido.es</span>
             </a>
             <span className="hidden items-center gap-3 md:flex">
-              <a href="https://facebook.com" aria-label="Facebook" className="hover:opacity-80">
+              <a href="https://www.facebook.com/farmabellido" aria-label="Facebook" className="hover:opacity-80">
                 <Facebook className="size-3.5" />
               </a>
-              <a href="https://instagram.com" aria-label="Instagram" className="hover:opacity-80">
+              <a href="https://www.instagram.com/farmabellido/" aria-label="Instagram" className="hover:opacity-80">
                 <Instagram className="size-3.5" />
               </a>
             </span>

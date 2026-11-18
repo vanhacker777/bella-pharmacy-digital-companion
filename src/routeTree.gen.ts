@@ -10,8 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CarritoRouteImport } from './routes/carrito'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as FarmaciaRouteImport } from './routes/farmacia'
+import { Route as Formualcion_magitral_madridRouteImport } from './routes/formualcion_magitral_madrid'
 import { Route as FormulacionMagistralRouteImport } from './routes/formulacion-magistral'
 import { Route as HerramientaSeoRouteImport } from './routes/herramienta-seo'
 import { Route as NoticiasRouteImport } from './routes/noticias'
@@ -21,6 +23,11 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarritoRoute = CarritoRouteImport.update({
+  id: '/carrito',
+  path: '/carrito',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactoRoute = ContactoRouteImport.update({
@@ -33,6 +40,12 @@ const FarmaciaRoute = FarmaciaRouteImport.update({
   path: '/farmacia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Formualcion_magitral_madridRoute =
+  Formualcion_magitral_madridRouteImport.update({
+    id: '/formualcion_magitral_madrid',
+    path: '/formualcion_magitral_madrid',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const FormulacionMagistralRoute = FormulacionMagistralRouteImport.update({
   id: '/formulacion-magistral',
   path: '/formulacion-magistral',
@@ -61,8 +74,10 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/carrito': typeof CarritoRoute
   '/contacto': typeof ContactoRoute
   '/farmacia': typeof FarmaciaRoute
+  '/formualcion_magitral_madrid': typeof Formualcion_magitral_madridRoute
   '/formulacion-magistral': typeof FormulacionMagistralRoute
   '/herramienta-seo': typeof HerramientaSeoRoute
   '/noticias': typeof NoticiasRoute
@@ -71,8 +86,10 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/carrito': typeof CarritoRoute
   '/contacto': typeof ContactoRoute
   '/farmacia': typeof FarmaciaRoute
+  '/formualcion_magitral_madrid': typeof Formualcion_magitral_madridRoute
   '/formulacion-magistral': typeof FormulacionMagistralRoute
   '/herramienta-seo': typeof HerramientaSeoRoute
   '/noticias': typeof NoticiasRoute
@@ -82,8 +99,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/carrito': typeof CarritoRoute
   '/contacto': typeof ContactoRoute
   '/farmacia': typeof FarmaciaRoute
+  '/formualcion_magitral_madrid': typeof Formualcion_magitral_madridRoute
   '/formulacion-magistral': typeof FormulacionMagistralRoute
   '/herramienta-seo': typeof HerramientaSeoRoute
   '/noticias': typeof NoticiasRoute
@@ -94,8 +113,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/carrito'
     | '/contacto'
     | '/farmacia'
+    | '/formualcion_magitral_madrid'
     | '/formulacion-magistral'
     | '/herramienta-seo'
     | '/noticias'
@@ -104,8 +125,10 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/carrito'
     | '/contacto'
     | '/farmacia'
+    | '/formualcion_magitral_madrid'
     | '/formulacion-magistral'
     | '/herramienta-seo'
     | '/noticias'
@@ -114,8 +137,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/carrito'
     | '/contacto'
     | '/farmacia'
+    | '/formualcion_magitral_madrid'
     | '/formulacion-magistral'
     | '/herramienta-seo'
     | '/noticias'
@@ -125,8 +150,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CarritoRoute: typeof CarritoRoute
   ContactoRoute: typeof ContactoRoute
   FarmaciaRoute: typeof FarmaciaRoute
+  Formualcion_magitral_madridRoute: typeof Formualcion_magitral_madridRoute
   FormulacionMagistralRoute: typeof FormulacionMagistralRoute
   HerramientaSeoRoute: typeof HerramientaSeoRoute
   NoticiasRoute: typeof NoticiasRoute
@@ -143,6 +170,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/carrito': {
+      id: '/carrito'
+      path: '/carrito'
+      fullPath: '/carrito'
+      preLoaderRoute: typeof CarritoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contacto': {
       id: '/contacto'
       path: '/contacto'
@@ -155,6 +189,13 @@ declare module '@tanstack/react-router' {
       path: '/farmacia'
       fullPath: '/farmacia'
       preLoaderRoute: typeof FarmaciaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formualcion_magitral_madrid': {
+      id: '/formualcion_magitral_madrid'
+      path: '/formualcion_magitral_madrid'
+      fullPath: '/formualcion_magitral_madrid'
+      preLoaderRoute: typeof Formualcion_magitral_madridRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/formulacion-magistral': {
@@ -197,8 +238,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CarritoRoute: CarritoRoute,
   ContactoRoute: ContactoRoute,
   FarmaciaRoute: FarmaciaRoute,
+  Formualcion_magitral_madridRoute: Formualcion_magitral_madridRoute,
   FormulacionMagistralRoute: FormulacionMagistralRoute,
   HerramientaSeoRoute: HerramientaSeoRoute,
   NoticiasRoute: NoticiasRoute,
