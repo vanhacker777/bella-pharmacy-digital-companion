@@ -1,5 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SiteLayout } from "@/components/site/SiteLayout";
+import { Button } from "@/components/ui/button";
+import { ExternalLink } from "lucide-react";
 
 export const Route = createFileRoute("/formulacion-magistral")({
   head: () => ({
@@ -68,9 +70,11 @@ function FormulacionMagistral() {
               <h3 className="font-display text-base font-bold uppercase leading-snug">
                 {p.question}
               </h3>
-               <Link to="/contacto" className="btn-outline-brand mt-6 max-w-full text-center text-xs">
-                {p.cta}
-              </Link>
+              <Button asChild variant="outline" className="mt-6 h-auto min-h-12 max-w-full whitespace-normal text-xs">
+                <a href="https://farmacia-bellido.davinchi.es/" target="_blank" rel="noopener noreferrer">
+                  {p.cta}<ExternalLink className="shrink-0" />
+                </a>
+              </Button>
             </article>
           ))}
         </div>

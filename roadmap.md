@@ -9,4 +9,5 @@
 - [x] Comprobar navegación y presentación de farmacia en móvil y escritorio
 
 - [x] Copiar los enlaces de farmaciabellido.es (redes, redirecciones; spam de casino descartado)
-- [ ] Asistente SEO: falta configurar código de acceso
+- [x] Asistente SEO: código de acceso configurado (generación pendiente de verificación)
+- [x] Revisar páginas originales adicionales y conservar enlaces legítimos verificados

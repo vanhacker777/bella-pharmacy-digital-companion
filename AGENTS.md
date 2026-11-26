@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Share pharmacy services and product categories through `PharmacyContent` between the homepage and the dedicated pharmacy route to keep both views consistent.
+- Keep verified original catalogue links in the shared PharmacyContent module and open external services separately so both pharmacy views stay consistent without implying a migrated checkout.

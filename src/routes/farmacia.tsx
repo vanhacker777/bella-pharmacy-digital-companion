@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { MapPin, Phone } from "lucide-react";
 import { PageHero, SiteLayout } from "@/components/site/SiteLayout";
-import { PharmacyCategories, PharmacyServices } from "@/components/site/PharmacyContent";
+import { PharmacyCategories, PharmacyOriginalLinks, PharmacyServices } from "@/components/site/PharmacyContent";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/farmacia")({
@@ -40,6 +40,7 @@ function Farmacia() {
         <h2 className="section-title text-2xl md:text-3xl">Productos para cuidarte</h2>
         <p className="mb-8 mt-4 text-muted-foreground">Consulta con nuestro equipo sobre los productos que necesitas y su disponibilidad en la farmacia.</p>
         <PharmacyCategories />
+        <PharmacyOriginalLinks />
         <div className="mt-8"><Button asChild variant="outline" className="min-h-12"><Link to="/contacto">Consulta con nuestro equipo</Link></Button></div>
       </section>
     </SiteLayout>
