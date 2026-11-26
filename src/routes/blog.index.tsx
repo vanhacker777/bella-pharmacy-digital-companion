@@ -25,7 +25,7 @@ function Blog() {
   const [cat, setCat] = useState<string | null>(null);
   const list = cat ? posts.filter((p) => p.category === cat) : posts;
   const chip = (active: boolean) =>
-    `min-h-10 rounded-full border px-4 py-2 font-display text-xs font-semibold uppercase transition-colors ${
+    `min-h-10 rounded-full border px-4 py-2 font-display text-xs font-semibold  transition-colors ${
       active ? "border-brand bg-brand text-brand-foreground" : "border-border text-muted-foreground hover:border-brand hover:text-brand"
     }`;
 
@@ -49,11 +49,11 @@ function Blog() {
               key={p.slug}
               to="/blog/$slug"
               params={{ slug: p.slug }}
-              className="group flex flex-col overflow-hidden rounded-xl bg-card shadow-card"
+              className="group flex flex-col overflow-hidden rounded-2xl bg-card shadow-card"
             >
               <img src={p.image} alt={p.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />
               <div className="flex flex-1 flex-col p-5">
-                <span className="font-display text-[11px] font-semibold uppercase tracking-widest text-brand">
+                <span className="font-display text-[11px] font-semibold  tracking-widest text-brand">
                   {p.category}
                 </span>
                 <h2 className="mt-2 font-display text-base font-bold group-hover:text-brand">{p.title}</h2>

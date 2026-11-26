@@ -65,9 +65,9 @@ function FormulacionMagistral() {
           {publicos.map((p) => (
             <article
               key={p.cta}
-               className="flex min-w-0 flex-col items-center rounded-xl bg-card p-6 text-center shadow-card sm:p-8"
+               className="flex min-w-0 flex-col items-center rounded-2xl bg-card p-6 text-center shadow-card sm:p-8"
             >
-              <h3 className="font-display text-base font-bold uppercase leading-snug">
+              <h3 className="font-display text-base font-bold  leading-snug">
                 {p.question}
               </h3>
               <Button asChild variant="outline" className="mt-6 h-auto min-h-12 max-w-full whitespace-normal text-xs">

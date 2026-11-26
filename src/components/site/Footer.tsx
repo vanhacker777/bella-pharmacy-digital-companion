@@ -2,7 +2,7 @@ import { Clock, MapPin, Phone } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="mt-4 bg-topbar text-topbar-foreground">
+    <footer className="mt-8 rounded-t-3xl bg-topbar text-topbar-foreground">
       <div className="mx-auto grid max-w-6xl gap-8 px-6 py-10 sm:grid-cols-2 md:grid-cols-3 md:gap-10 md:py-14">
         <div>
           <Phone className="mb-3 size-6 text-brand-light" />
