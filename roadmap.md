@@ -11,3 +11,6 @@
 - [x] Copiar los enlaces de farmaciabellido.es (redes, redirecciones; spam de casino descartado)
 - [x] Asistente SEO: código de acceso configurado (generación pendiente de verificación)
 - [x] Revisar páginas originales adicionales y conservar enlaces legítimos verificados
+
+- [ ] Publicar la web: sigue sin publicar, y sin publicar ningún dominio la muestra
+- [ ] Decidir dónde vive la nueva web: publicar en Lovable y, si hace falta, conectar GitHub en Ajustes → Git (la web antigua está en Hostinger)
